@@ -1,0 +1,255 @@
+@import '@fontsource-variable/vazirmatn';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme {
+  --font-sans: 'Vazirmatn Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --color-bg: var(--surface-bg);
+  --color-surface: var(--surface-card);
+  --color-surface-2: var(--surface-raised);
+  --color-line: var(--surface-line);
+  --color-ink: var(--surface-ink);
+  --color-ink-soft: var(--surface-ink-soft);
+  --color-ink-faint: var(--surface-ink-faint);
+  --color-brand: var(--surface-brand);
+  --color-brand-soft: var(--surface-brand-soft);
+  --color-work: #4c6ef5;
+  --color-work-soft: var(--surface-work-soft);
+  --color-personal: #12a594;
+  --color-personal-soft: var(--surface-personal-soft);
+  --color-urgent: #e0556b;
+  --color-warn: #e0982f;
+  --color-good: #2f9e6e;
+
+  --radius-card: 1.15rem;
+  --shadow-soft: 0 1px 2px rgb(17 17 26 / 0.04), 0 10px 30px -18px rgb(17 17 26 / 0.25);
+  --shadow-lift: 0 2px 6px rgb(17 17 26 / 0.06), 0 18px 40px -20px rgb(17 17 26 / 0.35);
+
+  --animate-rise: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.2s ease-out both;
+  --animate-pop: pop 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+:root {
+  --surface-bg: #f6f5f2;
+  --surface-card: #ffffff;
+  --surface-raised: #fbfaf8;
+  --surface-line: #e7e4dd;
+  --surface-ink: #1d1e22;
+  --surface-ink-soft: #5c5f6b;
+  --surface-ink-faint: #8b90a0;
+  --surface-brand: #6a5ae0;
+  --surface-brand-soft: #efeaff;
+  --surface-work-soft: #eaefff;
+  --surface-personal-soft: #e3f6f2;
+}
+
+[data-theme='dark'] {
+  --surface-bg: #14151a;
+  --surface-card: #1c1e26;
+  --surface-raised: #23262f;
+  --surface-line: #2f333d;
+  --surface-ink: #eceef4;
+  --surface-ink-soft: #a9aec0;
+  --surface-ink-faint: #757b8f;
+  --surface-brand: #9c8cff;
+  --surface-brand-soft: #2a2544;
+  --surface-work-soft: #232a44;
+  --surface-personal-soft: #1a3330;
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background: var(--color-bg);
+    color-scheme: light;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Persian text needs a slightly looser line to stay readable. */
+  p,
+  li,
+  textarea,
+  input {
+    line-height: 1.9;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--color-brand-soft);
+  }
+}
+
+@layer utilities {
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* The TipTap surface: roomy Persian line height, sane list and code defaults. */
+  .yar-editor {
+    min-height: 46dvh;
+    padding: 0.9rem 1rem 3rem;
+    font-size: 15px;
+    outline: none;
+  }
+
+  .yar-editor p {
+    margin: 0 0 0.85em;
+  }
+
+  .yar-editor h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin: 1.1em 0 0.4em;
+  }
+
+  .yar-editor h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1em 0 0.35em;
+  }
+
+  .yar-editor ul,
+  .yar-editor ol {
+    padding-inline-start: 1.4rem;
+    margin: 0 0 0.85em;
+  }
+
+  .yar-editor li {
+    margin-bottom: 0.25em;
+  }
+
+  .yar-editor blockquote {
+    border-inline-start: 3px solid var(--color-brand);
+    background: var(--color-surface-2);
+    padding: 0.4rem 0.9rem;
+    margin: 0 0 0.85em;
+    border-radius: 0.6rem;
+    color: var(--color-ink-soft);
+  }
+
+  .yar-editor code {
+    background: var(--color-surface-2);
+    border-radius: 0.4rem;
+    padding: 0.1em 0.35em;
+    font-family: ui-monospace, "SFMono-Regular", monospace;
+    font-size: 0.86em;
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+
+  .yar-editor pre {
+    background: var(--color-surface-2);
+    border-radius: 0.8rem;
+    padding: 0.75rem 0.9rem;
+    overflow-x: auto;
+    direction: ltr;
+    margin: 0 0 0.85em;
+  }
+
+  .yar-editor a {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .yar-editor p.is-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: inline-start;
+    height: 0;
+    pointer-events: none;
+    color: var(--color-ink-faint);
+  }
+
+  .yar-editor:focus-within {
+    outline: none;
+  }
+
+  /* Numbers and times stay left-to-right even inside RTL sentences. */
+  .num {
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
+  }
+
+  .scroll-x {
+    scrollbar-width: thin;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

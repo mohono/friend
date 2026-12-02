@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f5f2" />
+    <meta name="description" content="یار — تسک‌ها، گزارش روزانه و یادداشت‌های شما، با تقویم شمسی." />
+    <title>یار · تسک، گزارش روزانه و یادداشت</title>
+    <script>
+      // Applied before first paint so the theme never flashes.
+      try {
+        const stored = localStorage.getItem('yar.theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme =
+          stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+      } catch {
+        /* private mode */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
